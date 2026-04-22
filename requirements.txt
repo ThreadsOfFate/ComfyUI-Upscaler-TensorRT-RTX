@@ -1,0 +1,13 @@
+# Core TensorRT and Profiling
+tensorrt_rtx
+polygraphy
+
+# ONNX Processing and Optimization
+onnx
+onnxsim
+onnxconverter_common
+
+# Standard ComfyUI dependencies (usually pre-installed, but good for completeness)
+torch
+numpy
+tqdm
