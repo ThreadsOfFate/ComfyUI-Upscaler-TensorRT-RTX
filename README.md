@@ -30,7 +30,7 @@ This project has not been submitted to the ComfyUI Manager registry yet. But you
 1. Open ComfyUI Manager.
 2. Click the `Custom Nodes Manager` to open the custom nodes manager page.
 3. On the bottom right corner, click the `Install via Git URL` button.
-4. Enter the URL of this repository: `PUT GITHUB URL HERE`
+4. Enter the URL of this repository: `https://github.com/ThreadsOfFate/ComfyUI-Upscaler-TensorRT-RTX.git`
 5. Click "Confirm".
 6. Restart ComfyUI.
 
