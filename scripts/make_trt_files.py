@@ -80,15 +80,15 @@ def build_engines(input_dir, output_dir):
         input_name = network.get_input(0).name
         min_shape  = (1, 3, 256, 256)
         opt_shape  = (1, 3, 512, 512)
-        max_shape  = (1, 3, 1024, 1024)        
+        max_shape  = (1, 3, 1280, 1280)        
         
         profile.set_shape(input_name, min_shape, opt_shape, max_shape)
         config.add_optimization_profile(profile)
         
-        # Filename: ONNXFILE_PRECISION_MIN_OPT_MAX_VERSION.trt
+        # Filename: ONNXFILE_MIN_OPT_MAX_VERSION.trt
         def fmt(s): return "x".join(map(str, s))
         base_name   = onnx_path.stem
-        engine_name = f"{base_name}_{precision}_{fmt(min_shape)}_{fmt(opt_shape)}_{fmt(max_shape)}_{trt_version}.trt"
+        engine_name = f"{base_name}_{fmt(min_shape)}_{fmt(opt_shape)}_{fmt(max_shape)}_{trt_version}.trt"
         engine_path = f"{output_dir}\\{engine_name}"  
         
         # Build serialized engine

@@ -18,7 +18,6 @@ import tensorrt_rtx as trt
 import torch
 
 from collections import OrderedDict
-from torch.cuda import nvtx
 from logging import error, warning
 from onnxconverter_common import float16
 from onnxsim import simplify
@@ -37,6 +36,7 @@ from polygraphy.backend.trt import (
     save_engine,
 )
 from polygraphy.logger import G_LOGGER
+from torch.cuda import nvtx
 from tqdm import tqdm
 
 # Path for your persistent hardware profile

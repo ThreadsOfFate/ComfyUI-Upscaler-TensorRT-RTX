@@ -97,9 +97,6 @@ class TensorRTXUpscaleImage:
             if not IMAGE_DIM_MIN <= dim <= IMAGE_DIM_MAX:
                 raise ValueError(f"The input image dimension ({dim}) is outside of Tensorrt_RTX engine bounds: {IMAGE_DIM_MIN} to {IMAGE_DIM_MAX}.\nImage Dimensions:({W}x{H})")
 
-        if not IMAGE_BATCH_MIN <= B <= IMAGE_BATCH_MAX:
-            raise ValueError(f"The input image batch size ({B}) is outside of Tensorrt_RTX engine bounds: {IMAGE_BATCH_MIN} to {IMAGE_BATCH_MAX}.")
-
         final_width, final_height = None, None
 
         if scale_by == "custom":
@@ -206,7 +203,7 @@ class TensorRTXEngineLoader:
         engine = Engine(tensorrt_model_path)       
         
         if not os.path.exists(tensorrt_model_path): 
-            logging.info(f"Building TensorRT engine for {onnx_model_path}: {tensorrt_model_path}")
+            logging.info(f"Building TensorRT_RTX engine for {onnx_model_path}: {tensorrt_model_path}")
             
             mm.soft_empty_cache()
             s      = time.time()            
@@ -226,7 +223,7 @@ class TensorRTXEngineLoader:
             logging.info(f"Time taken to build: {(e-s)} seconds")
 
         # Load tensorrt model
-        logging.info(f"Loading TensorRT engine: {tensorrt_model_path}")
+        logging.info(f"Loading TensorRT_RTX engine: {tensorrt_model_path}")
         mm.soft_empty_cache()
         engine.load()
 
@@ -308,6 +305,6 @@ NODE_CLASS_MAPPINGS = {
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "TensorRTXUpscaleImage": "RTX Upscale Image",
-    "TensorRTXEngineLoader": "RTX Engine Builder",
+    "TensorRTXEngineLoader": "RTX Engine Loader",
     "TensorRTXDynamicShapeConfig": "RTX Engine Dynamic Shape Config",
 }

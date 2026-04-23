@@ -1,6 +1,7 @@
 # Core TensorRT and Profiling
 tensorrt_rtx
 polygraphy
+cuda-toolkit
 
 # ONNX Processing and Optimization
 onnx
